@@ -1,0 +1,45 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: carnalito_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: carnalito
+      POSTGRES_PASSWORD: carnalito_dev
+      POSTGRES_DB: carnalito
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: carnalito_redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: carnalito_backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://carnalito:carnalito_dev@postgres:5432/carnalito
+      REDIS_URL: redis://redis:6379
+      PORT: 3001
+    ports:
+      - '3001:3001'
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./apps/backend:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:
