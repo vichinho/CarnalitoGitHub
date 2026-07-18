@@ -1,0 +1,56 @@
+/* Reset base para overlay transparente */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Estado idle: solo un punto verde indicando que Carnalito está activo */
+.app-idle {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.idle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e80;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+/* Variables de diseño — tema oscuro para overlay sobre el juego */
+:root {
+  --color-bg: rgba(13, 13, 18, 0.92);
+  --color-surface: rgba(22, 22, 30, 0.95);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #e8e8f0;
+  --color-text-muted: #8888a0;
+  --color-accent: #ff4655;       /* Rojo Valorant */
+  --color-accent-blue: #4fd1c5;
+  --color-tier-s: #f6c90e;
+  --color-tier-a: #a78bfa;
+  --color-tier-b: #60a5fa;
+  --color-tier-c: #94a3b8;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
